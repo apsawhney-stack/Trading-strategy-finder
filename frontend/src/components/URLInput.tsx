@@ -33,6 +33,7 @@ export function URLInput({ onSubmit, disabled }: URLInputProps) {
                     type="text"
                     className="input url-input"
                     placeholder="Paste YouTube, Reddit, or article URL..."
+                    aria-label="URL to analyze"
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
                     disabled={disabled}
