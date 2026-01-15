@@ -33,15 +33,18 @@ export function URLInput({ onSubmit, disabled }: URLInputProps) {
                     type="text"
                     className="input url-input"
                     placeholder="Paste YouTube, Reddit, or article URL..."
+                    aria-label="URL to extract strategy from"
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
                     disabled={disabled}
                 />
                 {sourceType && (
                     <span className={`source-badge source-${sourceType}`}>
-                        {sourceType === 'youtube' && '📹'}
-                        {sourceType === 'reddit' && '📄'}
-                        {sourceType === 'article' && '🌐'}
+                        <span aria-hidden="true">
+                            {sourceType === 'youtube' && '📹'}
+                            {sourceType === 'reddit' && '📄'}
+                            {sourceType === 'article' && '🌐'}
+                        </span>
                         {sourceType}
                     </span>
                 )}
