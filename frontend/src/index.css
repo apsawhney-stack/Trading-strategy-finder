@@ -267,10 +267,12 @@ h4 {
    ============================================================================ */
 
 .skeleton {
-  background: linear-gradient(90deg,
-      var(--bg-elevated) 25%,
-      var(--bg-hover) 50%,
-      var(--bg-elevated) 75%);
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 25%,
+    var(--bg-hover) 50%,
+    var(--bg-elevated) 75%
+  );
   background-size: 200% 100%;
   animation: skeleton-loading 1.5s infinite;
   border-radius: var(--radius-sm);
@@ -388,7 +390,8 @@ h4 {
 
 /* Card hover lift effect */
 .card {
-  transition: transform var(--transition-fast),
+  transition:
+    transform var(--transition-fast),
     border-color var(--transition-fast),
     box-shadow var(--transition-fast);
 }
