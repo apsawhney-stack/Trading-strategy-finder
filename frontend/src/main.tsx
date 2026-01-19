@@ -1,10 +1,10 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { ToastProvider } from './components/Toast'
-import { HomePage } from './pages/HomePage'
-import { StrategyPage } from './pages/StrategyPage'
-import './index.css'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ToastProvider } from './components/Toast';
+import { HomePage } from './pages/HomePage';
+import { StrategyPage } from './pages/StrategyPage';
+import './index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -16,6 +16,5 @@ createRoot(document.getElementById('root')!).render(
         </Routes>
       </BrowserRouter>
     </ToastProvider>
-  </StrictMode>,
-)
-
+  </StrictMode>
+);
