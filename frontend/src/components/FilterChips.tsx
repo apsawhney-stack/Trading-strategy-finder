@@ -123,6 +123,7 @@ export function FilterChips({
                             key={sym}
                             className={`chip ${filters.underlying.includes(sym) ? 'active' : ''} ${sym.toLowerCase()}`}
                             onClick={() => toggleFilter('underlying', sym)}
+                            aria-pressed={filters.underlying.includes(sym)}
                         >
                             {sym}
                         </button>
@@ -141,6 +142,7 @@ export function FilterChips({
                             key={type}
                             className={`chip ${filters.sourceType.includes(type) ? 'active' : ''}`}
                             onClick={() => toggleFilter('sourceType', type)}
+                            aria-pressed={filters.sourceType.includes(type)}
                         >
                             {sourceTypeLabels[type] || type}
                         </button>
@@ -159,6 +161,7 @@ export function FilterChips({
                             key={dte}
                             className={`chip ${filters.dte.includes(dte) ? 'active' : ''}`}
                             onClick={() => toggleFilter('dte', dte)}
+                            aria-pressed={filters.dte.includes(dte)}
                         >
                             {formatDTE(dte)}
                         </button>
@@ -170,21 +173,26 @@ export function FilterChips({
 
                 {/* Custom Sort Dropdown */}
                 <div className="sort-container" ref={sortRef}>
-                    <span className="sort-label">Sort:</span>
+                    <span className="sort-label" id="sort-label">Sort:</span>
                     <button
                         className={`sort-button ${sortOpen ? 'open' : ''}`}
                         onClick={() => setSortOpen(!sortOpen)}
+                        aria-haspopup="listbox"
+                        aria-expanded={sortOpen}
+                        aria-labelledby="sort-label"
                     >
                         {currentSortLabel}
                         <span className="sort-chevron">▼</span>
                     </button>
                     {sortOpen && (
-                        <div className="sort-dropdown">
+                        <div className="sort-dropdown" role="listbox">
                             {SORT_OPTIONS.map(option => (
                                 <button
                                     key={option.value}
                                     className={`sort-option ${sortBy === option.value ? 'active' : ''}`}
                                     onClick={() => handleSortSelect(option.value)}
+                                    role="option"
+                                    aria-selected={sortBy === option.value}
                                 >
                                     {sortBy === option.value && <span className="check">✓</span>}
                                     {option.label}
