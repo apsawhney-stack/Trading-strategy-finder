@@ -108,6 +108,7 @@ export function FilterChips({
                 <input
                     type="text"
                     className="search-input"
+                    aria-label="Search strategies and authors"
                     placeholder="Search strategies, authors..."
                     value={filters.search}
                     onChange={handleSearchChange}
@@ -122,6 +123,7 @@ export function FilterChips({
                         <button
                             key={sym}
                             className={`chip ${filters.underlying.includes(sym) ? 'active' : ''} ${sym.toLowerCase()}`}
+                            aria-pressed={filters.underlying.includes(sym)}
                             onClick={() => toggleFilter('underlying', sym)}
                         >
                             {sym}
@@ -140,6 +142,7 @@ export function FilterChips({
                         <button
                             key={type}
                             className={`chip ${filters.sourceType.includes(type) ? 'active' : ''}`}
+                            aria-pressed={filters.sourceType.includes(type)}
                             onClick={() => toggleFilter('sourceType', type)}
                         >
                             {sourceTypeLabels[type] || type}
@@ -158,6 +161,7 @@ export function FilterChips({
                         <button
                             key={dte}
                             className={`chip ${filters.dte.includes(dte) ? 'active' : ''}`}
+                            aria-pressed={filters.dte.includes(dte)}
                             onClick={() => toggleFilter('dte', dte)}
                         >
                             {formatDTE(dte)}
@@ -173,6 +177,8 @@ export function FilterChips({
                     <span className="sort-label">Sort:</span>
                     <button
                         className={`sort-button ${sortOpen ? 'open' : ''}`}
+                        aria-expanded={sortOpen}
+                        aria-haspopup="true"
                         onClick={() => setSortOpen(!sortOpen)}
                     >
                         {currentSortLabel}
@@ -184,6 +190,7 @@ export function FilterChips({
                                 <button
                                     key={option.value}
                                     className={`sort-option ${sortBy === option.value ? 'active' : ''}`}
+                                    aria-pressed={sortBy === option.value}
                                     onClick={() => handleSortSelect(option.value)}
                                 >
                                     {sortBy === option.value && <span className="check">✓</span>}
