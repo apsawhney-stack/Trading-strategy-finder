@@ -85,11 +85,24 @@ function ToastItem({
         info: 'ℹ',
     };
 
+    const role = toast.type === 'error' || toast.type === 'warning' ? 'alert' : 'status';
+    const ariaLive = toast.type === 'error' || toast.type === 'warning' ? 'assertive' : 'polite';
+
     return (
-        <div className={`toast toast-${toast.type} ${isExiting ? 'toast-exit' : ''}`}>
-            <span className="toast-icon">{icons[toast.type]}</span>
+        <div
+            className={`toast toast-${toast.type} ${isExiting ? 'toast-exit' : ''}`}
+            role={role}
+            aria-live={ariaLive}
+        >
+            <span className="toast-icon" aria-hidden="true">{icons[toast.type]}</span>
             <span className="toast-message">{toast.message}</span>
-            <button className="toast-close" onClick={handleRemove}>×</button>
+            <button
+                className="toast-close"
+                onClick={handleRemove}
+                aria-label="Close notification"
+            >
+                ×
+            </button>
         </div>
     );
 }
