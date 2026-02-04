@@ -9,18 +9,19 @@ import { FilterChips } from '../components/FilterChips';
 import type { Filters } from '../components/FilterChips';
 import { extractSource } from '../services/api';
 import { useSources } from '../hooks/useSources';
+import { useToast } from '../components/Toast';
 import type { Source, ExtractionStep } from '../types';
 import './HomePage.css';
 
 export function HomePage() {
     // Load saved sources from API
     const { sources: savedSources, loading: loadingSources, refresh: refreshSources, deleteSource } = useSources();
+    const { addToast } = useToast();
 
     // Local sources from current session
     const [sessionSources, setSessionSources] = useState<Source[]>([]);
     const [isExtracting, setIsExtracting] = useState(false);
     const [currentStep, setCurrentStep] = useState<ExtractionStep>('fetching_content');
-    const [error, setError] = useState<string | null>(null);
     const [selectedSource, setSelectedSource] = useState<Source | null>(null);
     const [showDiscovery, setShowDiscovery] = useState(false);
 
@@ -90,14 +91,16 @@ export function HomePage() {
                     return (b.quality_metrics?.specificity_score || 0) - (a.quality_metrics?.specificity_score || 0);
                 case 'trust':
                     return (b.quality_metrics?.trust_score || 0) - (a.quality_metrics?.trust_score || 0);
-                case 'date':
+                case 'date': {
                     const dateA = a.published_date ? new Date(a.published_date).getTime() : 0;
                     const dateB = b.published_date ? new Date(b.published_date).getTime() : 0;
                     return dateB - dateA;
-                case 'title':
+                }
+                case 'title': {
                     const titleA = a.title || '';
                     const titleB = b.title || '';
                     return titleA.localeCompare(titleB);
+                }
                 default:
                     return 0;
             }
@@ -110,13 +113,15 @@ export function HomePage() {
         const success = await deleteSource(id);
         if (success) {
             setSessionSources(prev => prev.filter(s => s.id !== id));
+            addToast({ type: 'success', message: 'Source deleted successfully' });
+        } else {
+            addToast({ type: 'error', message: 'Failed to delete source' });
         }
         return success;
     };
 
     const handleExtract = async (url: string) => {
         setIsExtracting(true);
-        setError(null);
         setCurrentStep('fetching_content');
 
         try {
@@ -143,11 +148,12 @@ export function HomePage() {
                 setCurrentStep('complete');
                 setSessionSources(prev => [result.source!, ...prev]);
                 refreshSources();
+                addToast({ type: 'success', message: 'Strategy extracted successfully' });
             } else {
-                setError(result.error || 'Extraction failed');
+                addToast({ type: 'error', message: result.error || 'Extraction failed' });
             }
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Extraction failed');
+            addToast({ type: 'error', message: err instanceof Error ? err.message : 'Extraction failed' });
         } finally {
             setIsExtracting(false);
         }
@@ -174,12 +180,6 @@ export function HomePage() {
 
                         {isExtracting && (
                             <ExtractionProgress currentStep={currentStep} />
-                        )}
-
-                        {error && (
-                            <div className="error-message">
-                                <span>⚠️</span> {error}
-                            </div>
                         )}
                     </section>
 
